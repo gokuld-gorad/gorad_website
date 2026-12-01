@@ -7,7 +7,7 @@ export default function Privacy() {
             <div className="container prose">
                 <span className="eyebrow">Legal</span>
                 <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.6rem)', marginBottom: 12 }}>Privacy policy</h1>
-                <p>Last updated: 30 November 2026</p>
+                <p>Last updated: 1 December 2026</p>
 
                 <h2>Who we are</h2>
                 <p>
@@ -31,7 +31,7 @@ export default function Privacy() {
                 <p>Form submissions are stored in Google Workspace (Google Sheets and Gmail), which Gorad uses to run its business. The website itself is hosted on GitHub Pages. These providers may process data outside your country.</p>
 
                 <h2>How long we keep it</h2>
-                <p>We keep an enquiry while we are in contact with you, and delete it no later than 24 months after our last contact, unless it has become part of a contract with you. You can ask us to delete it sooner.</p>
+                <p>We keep enquiries while we are in contact with you, and delete them when they are no longer needed. If an enquiry becomes part of a contract, we keep it as long as the contract requires. You can ask us to delete yours at any time.</p>
 
                 <h2>Your rights</h2>
                 <p>
@@ -42,7 +42,7 @@ export default function Privacy() {
                 </p>
                 <p>
                     Grievance contact: Gorad Pvt Ltd, Bengaluru, India, at{' '}
-                    <a href={`mailto:${EMAIL_INFO}`}>{EMAIL_INFO}</a>. We acknowledge a complaint within 7 days.
+                    <a href={`mailto:${EMAIL_INFO}`}>{EMAIL_INFO}</a>.
                 </p>
 
                 <h2>Changes</h2>
