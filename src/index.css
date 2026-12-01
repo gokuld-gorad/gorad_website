@@ -1328,6 +1328,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--border-strong) var(--bg); }
     text-transform: uppercase; color: #f4f5f7; background: rgb(0 0 0 / 0.55); padding: 3px 8px; border-radius: 4px;
 }
 .statement.has-video .statement-text { color: #f4f5f7; text-shadow: 0 2px 24px rgb(0 0 0 / 0.6); }
+/* The video is always dark, so its accent keeps the bright cyan in both themes (light-theme teal is too dim on it). */
+.statement.has-video .accent { background-image: linear-gradient(90deg, #00e5ff, color-mix(in srgb, #00e5ff 55%, #6366f1)); text-shadow: none; }
 @media (max-width: 640px) { .statement.has-video { padding: 112px 0; } }
 
 /* Hero: about 86% of the screen, so the top of the scan animation shows below it and
@@ -1393,6 +1395,8 @@ article .guide-body-section { padding-top: 24px; }
 
 /* Review fixes (Nov 2026) */
 .hero-pill a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+/* Larger tap area (44 px tall) without changing the pill's look. */
+.hero-pill a { display: inline-block; padding: 16px 6px; margin: -16px -6px; }
 .vm-note { margin-top: 20px; }
 .card-plain { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px; }
 /* PLC signal map: one card per signal on phones, no sideways scroll */
