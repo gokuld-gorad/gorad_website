@@ -20,7 +20,7 @@ export default function Contact() {
                     </p>
                     <div style={{ marginTop: 28 }}>
                         <h2 style={{ fontSize: '1rem', marginBottom: 10 }}>Share it with your team</h2>
-                        <Downloads />
+                        <Downloads items={['brochure', 'datasheet', 'pilotChecklist']} />
                     </div>
                     <div className="card" style={{ marginTop: 24 }}>
                         <div style={{ display: 'flex', gap: 14 }}>

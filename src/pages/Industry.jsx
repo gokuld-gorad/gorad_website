@@ -19,7 +19,7 @@ export default function Industry({ slug }) {
         <>
             <PageHero
                 crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: ind.name }]}
-                eyebrow="Industries"
+                eyebrow="Industries · Early access"
                 title={ind.name}
                 actions={<><a href="/contact/" className="btn btn-primary btn-lg">Tell us about your part</a><a href="/factory-platform/vision/" className="btn btn-secondary">How Gorad Vision works</a></>}
             >
@@ -28,7 +28,7 @@ export default function Industry({ slug }) {
 
             {hasImage('industries', slug) && (
                 <div className="container sector-banner">
-                    <SiteImage group="industries" name={slug} />
+                    <SiteImage group="industries" name={slug} alt={`Illustration: a camera inspecting ${ind.name.toLowerCase()} parts`} />
                 </div>
             )}
 
@@ -63,7 +63,7 @@ export default function Industry({ slug }) {
                             Typical tasks and the setup each one needs. Examples, not customer stories.
                         </SectionHead>
                         {examples.length > 0 && (
-                            <div className="app-group" id="examples">
+                            <div className="app-group" id="worked-examples">
                                 <h3 className="app-group-title">Worked examples</h3>
                                 <ExampleCards examples={examples} />
                             </div>

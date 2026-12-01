@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { rememberSource } from '../leadSource.js'
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { ADDRESS_LINES, CIN, COMPANY, EMAIL_INFO, EMAIL_SALES } from '../site.js'
 import { appIndex as appPages } from '../content/appIndex.js'
@@ -213,7 +214,7 @@ function Footer() {
                 </div>
                 <div className="footer-bottom">
                     <span>© {COMPANY}. All rights reserved. CIN {CIN}</span>
-                    <span>Based in Bengaluru, India · Serving plants worldwide</span>
+                    <span>Based in Bengaluru, India · Available for pilots worldwide</span>
                 </div>
             </div>
         </footer>
@@ -241,6 +242,7 @@ function useReveal() {
 
 export default function Layout({ path, children }) {
     useReveal()
+    useEffect(rememberSource, [])
     return (
         <>
             <a className="skip-link" href="#main">Skip to content</a>

@@ -53,7 +53,7 @@ export default function AppPage({ slug }) {
 
             <SubNav label="On this page" items={[
                 ['problem', 'The problem'], ['how-it-works', 'How it works'], ['what-it-does', 'What it does'],
-                ['advantages', 'Advantages'], ['rules', 'Rules it keeps'], ['faq', 'Terms & FAQ'],
+                ['advantages', 'What changes'], ['rules', 'Built to stay honest'], ['faq', 'Terms & questions'],
             ]} />
 
             <section className="section" id="problem">
@@ -104,11 +104,12 @@ export default function AppPage({ slug }) {
 
             <section className="section alt" id="advantages">
                 <div className="container">
-                    <SectionHead eyebrow="Advantages" title={`What changes with ${app.name}`} />
+                    <SectionHead eyebrow="Who gains" title={`What changes with ${app.name}`} />
                     <div className="advantages">
                         {extra.advantages.map((a) => (
                             <div className="advantage" key={a.title}>
                                 <CircleCheck size={22} aria-hidden="true" />
+                                <span className="advantage-who">{a.who}</span>
                                 <h3>{a.title}</h3>
                                 <p>{a.text}</p>
                             </div>

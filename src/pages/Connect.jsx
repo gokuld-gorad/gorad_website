@@ -1,5 +1,6 @@
 import { ArrowRight, Cable, ClipboardX, Database, Lock, MousePointerClick, Shuffle } from 'lucide-react'
 import StoreForwardDiagram from '../components/StoreForwardDiagram.jsx'
+import SiteImage, { hasImage } from '../components/SiteImage.jsx'
 import { CheckList, CtaBand, Faq, PageHero, SectionHead } from '../components/Blocks.jsx'
 import { PlainWords, SubNav, Term } from '../components/Explain.jsx'
 import { appIndex } from '../content/appIndex.js'
@@ -16,7 +17,7 @@ const advantages = [
 const steps = [
     { title: 'Read', text: 'The gateway reads tags from your PLCs and meters on a schedule you set.' },
     { title: 'Translate', text: 'Raw values become standard events: a machine state, a part count, a measurement, an alarm.' },
-    { title: 'Keep', text: 'Every reading goes into a local buffer first, so a network drop loses nothing.' },
+    { title: 'Keep', text: 'Every reading goes into a local buffer first, so readings survive a network drop, up to the buffer size.' },
     { title: 'Deliver', text: 'Events go to the apps and to your own systems, in the same clean format.' },
 ]
 
@@ -30,7 +31,7 @@ const events = [
 const rules = [
     { title: 'Read-only by default', text: 'Writing a value back to a machine must be configured on purpose, and every write is audited.' },
     { title: 'Never on the safety path', text: 'Connect is never part of the inspection result sent to the PLC. That runs on the Vision station itself.' },
-    { title: 'Buffer first', text: 'Every reading is stored locally before it is sent, so a network drop cannot lose it.' },
+    { title: 'Buffer first', text: 'Every reading is stored locally before it is sent, so it survives a network drop, up to the size of the buffer.' },
     { title: 'Nothing silently dropped', text: 'Events that still cannot be delivered are kept as dead letters for review.' },
     { title: 'Bad readings say so', text: 'A bad or stale reading is sent with its quality marked, never as a good value.' },
 ]
@@ -134,9 +135,15 @@ export default function Connect() {
                             'Connections and a catalogue of tags',
                             'Look inside the PLC from the browser to find the right tags',
                             'Map tags to events, and check live values on the spot',
-                            'Dead letters: events that could not be delivered, ready for review',
+                            'Undelivered events (dead letters), kept for review',
                         ]} />
                     </div>
+                    {hasImage('screens', 'connect') && (
+                        <div className="screen-shot">
+                            <div className="screen-chrome" aria-hidden="true"><span /><span /><span /></div>
+                            <SiteImage group="screens" name="connect" caption="Real screen · demo data" alt="Gorad Connect live values screen with demo data" />
+                        </div>
+                    )}
                 </div>
             </section>
 

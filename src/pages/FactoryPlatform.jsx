@@ -10,7 +10,7 @@ import SiteImage, { imageNames } from '../components/SiteImage.jsx'
 
 const coreFeatures = [
     { title: 'One login, many roles', text: 'Operator, supervisor, engineer, quality, maintenance and admin, checked on the server for every request.' },
-    { title: 'Offline licensing', text: 'Licences activate without the internet. An expired licence never stops inspection or the machine signal.' },
+    { title: 'Offline licensing', text: 'Licences activate without the internet. Licence status is designed not to stop inspection or the machine signal.' },
     { title: 'Your plant, mapped once', text: 'Site, area, line and station are set up once and shared by every app.' },
     { title: 'Audit trail', text: 'A permanent record of every configuration change: who changed what, and when.' },
     { title: 'Shared events', text: 'Apps exchange standard events, so adding an app never means re-wiring the others.' },
@@ -26,10 +26,10 @@ const bundles = [
 
 export default function FactoryPlatform() {
     // Strongest screens first; any others follow in name order.
-    const order = ['spc', 'ncr-capa', 'calibration-msa', 'maintenance']
+    const order = ['spc', 'line-performance', 'ncr-capa', 'traceability', 'tool-life', 'connect', 'calibration-msa', 'maintenance', 'skills']
     const rank = (s) => (order.includes(s) ? order.indexOf(s) : order.length)
     const screens = imageNames('screens').sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
-    const appName = (slug) => appIndex.find((a) => a.slug === slug)?.name || slug
+    const appName = (slug) => (slug === 'connect' ? 'Connect' : appIndex.find((a) => a.slug === slug)?.name || slug)
     return (
         <>
             <PageHero
@@ -94,7 +94,7 @@ export default function FactoryPlatform() {
             <section className="section" id="apps">
                 <div className="container">
                     <SectionHead eyebrow="Apps" title="Apps on the platform">
-                        Each app does one job and works on its own. All are in early access, being proven with pilot plants.
+                        Each app does one job and works on its own. All are in early access, being tested with pilot plants.
                     </SectionHead>
                     {appGroups.map((g) => (
                         <div key={g.name} className="app-group">

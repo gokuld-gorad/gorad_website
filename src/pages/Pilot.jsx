@@ -1,5 +1,5 @@
 import { Check, Minus } from 'lucide-react'
-import { CheckList, CtaBand, Faq, PageHero, SectionHead } from '../components/Blocks.jsx'
+import { CheckList, CtaBand, Downloads, Faq, PageHero, SectionHead } from '../components/Blocks.jsx'
 import { fitNo, fitYes, pilotSteps as steps } from '../content/pilot.js'
 
 const pilotFaqs = [
@@ -33,6 +33,10 @@ export default function Pilot() {
                             </li>
                         ))}
                     </ol>
+                    <div className="section-foot">
+                        <p className="fine-print" style={{ marginTop: 0 }}>Getting ready? The checklist lists what to collect before the first call.</p>
+                        <Downloads items={['pilotChecklist']} />
+                    </div>
                 </div>
             </section>
 

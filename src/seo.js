@@ -3,6 +3,8 @@ import { homeFaqs } from './content/faqs.js'
 import { glossary } from './content/glossary.js'
 import { VISION } from './content/company.js'
 import { GUIDES_REVIEWED, findGuide } from './content/guides.js'
+import { routes } from './routes.js'
+import { ogKey } from './ogKey.js'
 
 const esc = (s) =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -44,8 +46,25 @@ const software = {
         'Composable manufacturing software: visual inspection, PLC and meter data, SPC, NCR/CAPA, OEE, traceability and maintenance on one on-premise platform.',
 }
 
+// Short page name for breadcrumbs: the part of the title before " — " or " | ".
+const crumbName = (r) => (r.page === 'guide' ? findGuide(r.slug).title : r.title.split(/ — | \| /)[0])
+
+// Home > parent pages that exist > this page, e.g. Home > Industries > Pharmaceuticals.
+function breadcrumb(route) {
+    if (route.path === '/' || route.noindex) return null
+    const parts = route.path.split('/').filter(Boolean)
+    const chain = parts.map((_, i) => routes.find((r) => r.path === `/${parts.slice(0, i + 1).join('/')}/`)).filter(Boolean)
+    const items = [{ name: 'Home', path: '/' }, ...chain.map((r) => ({ name: crumbName(r), path: r.path }))]
+    return {
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: SITE_URL + it.path })),
+    }
+}
+
 function jsonLd(route) {
     const graph = [organization]
+    const crumbs = breadcrumb(route)
+    if (crumbs) graph.push(crumbs)
     if (route.page === 'home' || route.page === 'platform') graph.push(software)
     // The FAQ is shown on the Factory Platform page, so its structured data lives there.
     if (route.page === 'platform') {
@@ -84,7 +103,8 @@ function jsonLd(route) {
 
 export function renderHead(route) {
     const url = SITE_URL + route.path
-    const image = `${SITE_URL}/og-image.png`
+    const key = ogKey(route)
+    const image = key ? `${SITE_URL}/og/${key}.jpg` : `${SITE_URL}/og-image.png`
     return [
         `<title>${esc(route.title)}</title>`,
         `<meta name="description" content="${esc(route.description)}" />`,

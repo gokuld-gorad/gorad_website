@@ -31,7 +31,6 @@ const t0 = Date.now()
 await page.goto(`${BASE}/`, { waitUntil: 'networkidle' }).catch(() => {})
 await page.mouse.move(1200, 820)
 await page.waitForTimeout(1500)
-const startAt = (Date.now() - t0) / 1000
 const nav = async (path, ms) => {
     await page.evaluate((p) => { history.pushState({}, '', p); dispatchEvent(new PopStateEvent('popstate')) }, path)
     await page.waitForTimeout(ms)
@@ -42,8 +41,10 @@ const glide = async (x1, y1, x2, y2, ms, steps = 40) => {
         await page.waitForTimeout(ms / steps)
     }
 }
-await page.waitForTimeout(2500)                       // platform overview
-await nav('/connect/live', 600); await glide(1200, 820, 760, 300, 900); await page.waitForTimeout(4500)
+// Start on Connect: the platform overview shows admin-only notes (reset, 0 stations)
+// that do not belong on the website.
+await nav('/connect/live', 600)
+const startAt = (Date.now() - t0) / 1000; await glide(1200, 820, 760, 300, 900); await page.waitForTimeout(4500)
 await nav(`/spc/charts/${spcId}`, 1200)
 await glide(360, 470, 1060, 470, 4200, 70); await page.waitForTimeout(800)
 await nav('/spc/violations', 600); await glide(1060, 470, 300, 330, 800); await page.waitForTimeout(2600)

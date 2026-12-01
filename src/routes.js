@@ -39,21 +39,21 @@ export const routes = [
     {
         path: '/factory-platform/',
         page: 'platform',
-        title: 'Gorad Factory Platform — inspection, machine data and quality',
+        title: 'Gorad Factory Platform — inspection, machine data, quality',
         description:
             'A shared core for users, licences and audit, with Gorad Vision, Gorad Connect and apps for SPC, NCR/CAPA, OEE and traceability. Start with one app.',
     },
     {
         path: '/factory-platform/vision/',
         page: 'vision',
-        title: 'Gorad Vision — fail-closed visual inspection with PLC handshake',
+        title: 'Gorad Vision — fail-closed inspection with PLC handshake',
         description:
             'Multi-camera inspection that rejects the part on any fault, writes a journal before the PLC output and runs only signed programs.',
     },
     {
         path: '/factory-platform/connect/',
         page: 'connect',
-        title: 'Gorad Connect — PLC and meter data gateway (Modbus, S7, OPC UA)',
+        title: 'Gorad Connect — PLC data gateway for Modbus, S7, OPC UA',
         description:
             'Read PLCs and meters over Modbus TCP, Siemens S7 and OPC UA, map tags to standard events and keep every event when the network drops.',
     },
@@ -68,7 +68,7 @@ export const routes = [
     {
         path: '/industries/',
         page: 'industries',
-        title: 'Industries — AI visual inspection for the parts you make | Gorad',
+        title: 'Industries — AI inspection for the parts you make | Gorad',
         description:
             'Automotive, electronics, aerospace and heavy engineering, building materials, packaging, pharma, or any discrete part, by capability.',
     },
@@ -90,7 +90,7 @@ export const routes = [
     {
         path: '/glossary/',
         page: 'glossary',
-        title: 'Glossary — factory and inspection terms in plain language | Gorad',
+        title: 'Glossary — factory and inspection terms explained | Gorad',
         description:
             'Plain-language definitions of inspection, machine data, quality and production terms: OEE, SPC, PLC, NCR, 8D, Gauge R&R, OPC UA and more.',
     },

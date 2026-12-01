@@ -18,7 +18,7 @@ export default function Industries() {
                 actions={<a href="/contact/" className="btn btn-primary btn-lg">Tell us about your part</a>}
             >
                 From engine components to circuit boards, bricks and parcels. Pick your industry to see what Gorad
-                inspects there, with examples.
+                is built to inspect there, with examples.
             </PageHero>
 
             <section className="section">

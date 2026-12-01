@@ -10,7 +10,7 @@ import { inspectionUseCases } from '../content/useCases.js'
 
 const advantages = [
     { icon: Eye, title: 'Every part, every shift', text: 'The same standard at 3 a.m. as at 10 a.m. No fatigue, no shortcuts.' },
-    { icon: ShieldCheck, title: 'A fault never passes a part', text: 'If a camera, a check or the software fails, the part is rejected.' },
+    { icon: ShieldCheck, title: 'A fault rejects the part', text: 'If a camera, a check or the software fails, the part is rejected.' },
     { icon: FileCheck2, title: 'Proof for every decision', text: 'Images, the result and the reason are kept for every part.' },
     { icon: Settings2, title: 'Change it without a vendor visit', text: 'Your engineers adjust inspections in the browser, with every version kept.' },
     { icon: Layers, title: 'Rules first, AI where it helps', text: 'Simple checks stay simple. AI is used where parts vary too much for rules.' },
@@ -23,7 +23,7 @@ const rules = [
     { title: 'Line safety at every trigger', text: 'The station checks that it is safe to inspect on every single part, not only at start-up.' },
     { title: 'Only approved programs run', text: 'Programs are signed and checked, and must pass a golden-sample test before going live.' },
     { title: 'No silent defaults', text: 'A check that is not set up, or is missing its model, reports a fault. It never pretends the part is fine.' },
-    { title: 'Licences never stop the line', text: 'Licence status never affects inspection or the signal to the PLC.' },
+    { title: 'Licences are kept off the line', text: 'Licence status is designed not to affect inspection or the signal to the PLC.' },
 ]
 
 const screens = [
@@ -66,7 +66,7 @@ export default function Vision() {
             <PageHero
                 crumbs={[{ label: 'Home', href: '/' }, { label: 'Gorad Factory Platform', href: '/factory-platform/' }, { label: 'Gorad Vision' }]}
                 eyebrow="Gorad Vision · Early access"
-                title="AI visual inspection that never passes a part by default"
+                title="AI visual inspection that rejects the part when anything fails"
                 actions={<><a href="/contact/" className="btn btn-primary btn-lg">Book a demo</a><a href="/pilot/" className="btn btn-secondary">Join the pilot programme</a></>}
             >
                 Cameras and AI check every part on your line. Good parts go on; anything doubtful is rejected, with the
@@ -211,7 +211,7 @@ export default function Vision() {
                         <div className="mini-card">
                             <span className="tag">PLC</span>
                             <h3>Talks to your machine</h3>
-                            <p>A <Term t="Handshake">handshake</Term> over <Term t="Modbus TCP" />, <Term t="Siemens S7" /> or <Term t="OPC UA" />, run on the station itself, with a <Term t="Heartbeat">heartbeat</Term> so the PLC always knows the station is healthy.</p>
+                            <p>A <Term t="Handshake">handshake</Term> over <Term t="Modbus TCP" />, <Term t="Siemens S7" /> or <Term t="OPC UA" />, run on the station itself, with a <Term t="Heartbeat">heartbeat</Term> so the PLC can tell when the station stops.</p>
                         </div>
                         <div className="mini-card">
                             <span className="tag">Cameras</span>
@@ -231,7 +231,7 @@ export default function Vision() {
             <section className="section" id="roadmap">
                 <div className="container">
                     <SectionHead eyebrow="Implementation roadmap" title="From your part to a running station">
-                        Seven steps, so you always know where your project stands.
+                        Seven steps, so you always know where your project stands. While Gorad Vision is in early access, steps 3 to 7 run as part of the <a href="/pilot/">pilot programme</a>.
                     </SectionHead>
                     <Roadmap />
                 </div>

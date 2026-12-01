@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Loader, Send } from 'lucide-react'
 import { GOOGLE_SCRIPT_URL, EMAIL_SALES } from '../site.js'
+import { sourceSummary } from '../leadSource.js'
 
 const INTERESTS = ['Gorad Vision (inspection)', 'Gorad Connect (machine data)', 'Quality apps (SPC, NCR/CAPA)', 'Production apps (OEE, maintenance)', 'Partnership (integrator / machine builder)', 'Not sure yet']
 const CAMERAS = ['1', '2–4', '5–10', 'More than 10', 'Not sure']
 const PLCS = ['Siemens (S7)', 'Modbus TCP', 'OPC UA', 'Other', 'Not sure']
+const HEARD = ['Search engine', 'LinkedIn', 'A colleague or referral', 'An event or trade show', 'An article or guide', 'Other']
 
 function Select({ name, label, options }) {
     return (
@@ -44,6 +46,8 @@ export default function ContactForm() {
             `Cameras per part: ${f.cameras.value || '—'}`,
             `PLC: ${f.plc.value || '—'}`,
             `Cycle time: ${f.cycle.value || '—'}`,
+            `Heard about us: ${f.heard.value || '—'}`,
+            `Source: ${sourceSummary()}`,
             '',
             f.message.value,
         ].join('\n')
@@ -113,6 +117,7 @@ export default function ContactForm() {
                     </div>
                     <Select name="interest" label="Interested in" options={INTERESTS} />
                 </div>
+                <Select name="heard" label="How did you hear about us?" options={HEARD} />
 
                 <fieldset className="form-fieldset">
                     <legend>About your station</legend>

@@ -15,6 +15,7 @@ export const appIndex = [
         fullName: 'Gorad NCR / CAPA',
         group: 'Quality',
         tagline: 'Non-conformances that close, with evidence',
+        seoTitle: 'Gorad NCR / CAPA — non-conformances that close',
         description: 'NCR and 8D CAPA raised from Vision or SPC, with containment, evidence, a before-and-after check and PDF and Excel reports.',
     },
     {
@@ -73,6 +74,7 @@ export const appIndex = [
         fullName: 'Gorad Skills & Training',
         group: 'Compliance & logistics',
         tagline: 'The right person at the right station',
+        seoTitle: 'Gorad Skills & Training — the right person at each station',
         description: 'Skill matrix, qualifications with levels and expiry, training records and a sign-in check at the station, with time-limited overrides.',
     },
 ]

@@ -14,3 +14,4 @@ render() {
 
 render brochure.html gorad-factory-platform-brochure.pdf
 render datasheet.html gorad-factory-platform-datasheet.pdf
+render pilot-checklist.html gorad-pilot-checklist.pdf

@@ -237,7 +237,7 @@ export const guides = [
     {
         slug: 'running-a-vision-pilot',
         title: 'Running a vision pilot: what a good one looks like',
-        seoTitle: 'Running a vision inspection pilot: what good looks like | Gorad',
+        seoTitle: 'Running a vision inspection pilot well | Gorad guides',
         description: 'How to choose the station, agree success criteria, measure escapes and false rejects, test faults, and decide on roll-out with evidence.',
         summary: 'A pilot is not a demo. It is a short, honest test that ends in a decision you can defend, made with evidence from your own line.',
         minutes: 7,

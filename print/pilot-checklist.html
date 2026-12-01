@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gorad pilot checklist</title>
+<link rel="stylesheet" href="print.css" />
+<!-- Keep in line with src/content/pilot.js, the How we work steps (src/content/company.js)
+     and the guide "Running a vision pilot" (src/content/guides.js). No invented numbers. -->
+<style>
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.check { list-style: none; padding: 0; }
+.check li { position: relative; padding-left: 6mm; margin-top: 1mm; color: #3b3f48; font-size: 8.5pt; line-height: 1.35; }
+.check li::before { content: ""; position: absolute; left: 0; top: 0.6mm; width: 3.2mm; height: 3.2mm; border: 1.2px solid var(--signal); border-radius: 0.8mm; }
+.box h3 { margin-bottom: 1.5mm; }
+.fill-table td { height: 6.5mm; }
+.fill-table th { width: 30%; font-size: 8.6pt; }
+.fill-table td { color: var(--subtle); font-size: 7.8pt; }
+.intro { font-size: 9.4pt; color: #3b3f48; }
+</style>
+</head>
+<body>
+<section class="page">
+    <div class="band">
+        <div class="top">
+            <div class="logo">
+                <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20.5" stroke="currentColor" stroke-width="3"/><path d="M24 11.5A12.5 12.5 0 1 0 36.5 24H30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+                <span>GORAD<span class="dot">.</span></span>
+            </div>
+            <span class="doc-tag">Pilot programme · Checklist</span>
+        </div>
+        <h2 style="margin:6mm 0 1.5mm; font-size:17pt">Getting ready for a vision pilot</h2>
+        <p class="lead" style="font-size:9.6pt">What to prepare before the first call, so the pilot tests your real station and ends in a decision you can defend.</p>
+    </div>
+
+    <p class="intro">A pilot is not a demo. It runs on your parts, your defects and your line, against criteria agreed before any results exist. Use this page to collect what we will ask for. Nothing here commits you to anything.</p>
+
+    <div class="cols mt-s">
+        <div class="box">
+            <h3>1. The station</h3>
+            <ul class="check">
+                <li>One station with a real, measurable problem: escapes, slow manual checks or heavy re-inspection</li>
+                <li>The part, its variants, and a drawing or specification if you have one</li>
+                <li>Cycle time per part, and how the part arrives (fixture, conveyor stop, robot)</li>
+                <li>The PLC make and model, and who programs it</li>
+                <li>How the part is inspected today, and what goes wrong</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>2. Sample parts</h3>
+            <ul class="check">
+                <li>Good parts from normal production, across shifts and batches</li>
+                <li>Examples of each defect type you need to catch</li>
+                <li>Borderline parts, with your quality team’s decision on each</li>
+                <li>A written definition of each defect: what counts, and what does not</li>
+                <li>Parts labelled so every verdict can be checked afterwards</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>3. People and access</h3>
+            <ul class="check">
+                <li>A quality contact who decides what is good and what is not</li>
+                <li>Your PLC programmer, for the handshake</li>
+                <li>Mounting space, power and a network point at the station</li>
+                <li>Time on the line for installation and testing</li>
+                <li>Operators on each shift who will give honest feedback</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>4. Fault tests, line in a safe state</h3>
+            <ul class="check">
+                <li>Unplug a camera</li>
+                <li>Cover a lens</li>
+                <li>Break the PLC link</li>
+                <li>Restart the PC</li>
+            </ul>
+            <p class="note">Each must give a reject or a stop with a clear reason, never an OK.</p>
+        </div>
+    </div>
+
+    <div class="section-title">5. Success criteria, agreed in writing before the pilot starts</div>
+    <table class="fill-table">
+        <tr><th>Escapes</th><td>Which defects must never be passed, and how OK parts will be re-checked</td></tr>
+        <tr><th>False rejects</th><td>The share of good parts you can accept being rejected, with every reject reviewed</td></tr>
+        <tr><th>Cycle time</th><td>The time from trigger to verdict that the line needs</td></tr>
+        <tr><th>Faults</th><td>Every fault test above gives a reject or a stop</td></tr>
+        <tr><th>Decision date</th><td>When you will review the results together</td></tr>
+    </table>
+
+    <div class="box dark mt-s">
+        <h3>Ready, or not sure?</h3>
+        <p>Send us what you have, even if it is incomplete. We will tell you honestly whether Gorad fits your station.</p>
+        <p style="margin-top:2mm"><strong>gorad.in/pilot</strong> · sales@gorad.in</p>
+    </div>
+
+    <div class="footer"><span><strong>gorad.in</strong> · sales@gorad.in · Gorad Pvt Ltd, Bengaluru, India</span><span>CIN U62099KA2026PTC214948</span></div>
+    <p class="legal">© 2026 Gorad Pvt Ltd. All rights reserved. Version 1.0, November 2026. The Gorad Factory Platform is in early access. Information is indicative and may change; it is not an offer or a contract.</p>
+</section>
+</body>
+</html>

@@ -27,6 +27,10 @@ export default function About() {
                         <p className="vm-statement">{MISSION}</p>
                     </div>
                 </div>
+                <p className="container fine-print vm-note">
+                    Where we are today: the Gorad Factory Platform is in early access. It is built and tested in software,
+                    and the <a href="/pilot/">pilot programme</a> proves it on real stations before general release.
+                </p>
             </section>
 
             <section className="section alt">
@@ -39,8 +43,8 @@ export default function About() {
                             to change, keep no record of their decisions, and can fail silently and pass bad parts.
                         </p>
                         <p>
-                            So we built the Factory Platform around that. Every fault leads to a rejected part, never a
-                            silent pass. Every program is signed. Every change is recorded. And because inspection is only
+                            So we built the Factory Platform around that. A failed camera, check or program leads to a
+                            rejected part, not a silent pass. Every program is signed. Every change is recorded. And because inspection is only
                             one part of quality, the same platform carries machine data, process control, non-conformances,
                             OEE and traceability, so a plant does not have to stitch five tools together.
                         </p>
@@ -57,13 +61,13 @@ export default function About() {
                             <h3>{FOUNDER.name}</h3>
                             <p className="founder-title">{FOUNDER.title}, {COMPANY}</p>
                             <p>
-                                {first} has built and deployed more than 30 production vision inspection systems across
+                                Before founding Gorad, {first} built and deployed more than 30 production vision inspection systems across
                                 aerospace, automotive and heavy engineering. Gorad turns that experience into one platform:
                                 fail-safe inspection, clean machine data and the quality apps around them, so plants no longer
                                 need a vendor engineer for every change.
                             </p>
                             <a className="text-link" href={FOUNDER.linkedin} rel="noopener" target="_blank">
-                                <Linkedin size={16} aria-hidden="true" /> {first} on LinkedIn
+                                <Linkedin size={16} aria-hidden="true" /> {first} on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
                             </a>
                         </div>
                     </div>

@@ -5,8 +5,8 @@ import { CheckList, CtaBand, Downloads, PageHero, SectionHead } from '../compone
 const signals = [
     ['Ready', 'Station → PLC', 'The station is ready for a trigger'],
     ['Trigger', 'PLC → Station', 'Start the inspection cycle'],
-    ['ResultOK / ResultNG', 'Station → PLC', 'Written after the journal, then read back to confirm; a mismatch raises Line unsafe'],
-    ['Heartbeat', 'Station → PLC', 'Toggles every 0.5 s while the station is healthy. Your PLC watchdog stops or diverts when it stops toggling'],
+    ['ResultOK / ResultNG', 'Station → PLC', 'Written after the journal, then read back to confirm; a mismatch raises LineUnsafe'],
+    ['Heartbeat', 'Station → PLC', 'Toggles every 0.5 s while the station is healthy. Your PLC watchdog (a timer in the PLC program) stops or diverts parts when it stops toggling'],
     ['LineUnsafe', 'Station → PLC', 'A safety, journal or PLC fault'],
     ['PartToken', 'PLC → Station', 'Optional part ID'],
     ['ProgramSelect', 'PLC → Station', 'Optional program index for changeover'],
@@ -25,12 +25,13 @@ export default function Partners() {
         <>
             <PageHero
                 crumbs={[{ label: 'Home', href: '/' }, { label: 'Integrators & machine builders' }]}
-                eyebrow="Partners"
+                eyebrow="Partners · Early access"
                 title="Build cells on a vision platform you do not have to maintain"
                 actions={<a href="/contact/" className="btn btn-primary btn-lg">Talk to us about partnering</a>}
             >
                 One product for every customer, a documented PLC handshake, and programs you can hand over to the
-                plant. You deliver the cell; Gorad supplies and maintains the vision software.
+                plant. You deliver the cell; Gorad supplies and maintains the vision software. The platform is in early access:
+                built and tested in software, now in trials on real stations.
             </PageHero>
 
             <section className="section">
@@ -55,7 +56,7 @@ export default function Partners() {
                         <CheckList items={[
                             'The same tested product at every customer. Differences are configuration, never a code fork',
                             'Programs are signed and versioned, released over the network or by USB, and changed from the browser',
-                            'Fail-closed by design: a fault rejects the part, so a cell never passes parts because something broke',
+                            'Fail-closed by design: a failed camera, check or program rejects the part instead of passing it',
                             'Classical and AI tools in one program, trained and changed without a data scientist on site',
                             'Gorad Connect turns your machine’s PLC tags into standard events for OEE, SPC and the plant',
                         ]} />
@@ -76,7 +77,7 @@ export default function Partners() {
                 <div className="container">
                     <SectionHead eyebrow="PLC handshake" title="A standard signal map">
                         The same signals at every station, over Modbus TCP, Siemens S7 or OPC UA. Addresses are configured per
-                        cell: coils and registers, DB offsets, or node IDs.
+                        cell: coils and registers (Modbus), DB offsets (Siemens S7) or node IDs (OPC UA).
                     </SectionHead>
                     <div className="compare-wrap" role="region" aria-label="PLC signal map" tabIndex={0}>
                         <table className="compare signals">
@@ -85,7 +86,7 @@ export default function Partners() {
                             </thead>
                             <tbody>
                                 {signals.map(([s, d, m]) => (
-                                    <tr key={s}><th scope="row" className="mono">{s}</th><td>{d}</td><td>{m}</td></tr>
+                                    <tr key={s}><th scope="row" className="mono">{s}</th><td className="sig-dir">{d}</td><td>{m}</td></tr>
                                 ))}
                             </tbody>
                         </table>

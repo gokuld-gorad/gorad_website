@@ -3,13 +3,13 @@
 const columns = ['Smart camera', 'Custom integrator project', 'Separate point tools', 'Gorad Factory Platform']
 
 const rows = [
-    { label: 'Multi-camera, one verdict per part', cells: ['Limited', 'Yes', '—', 'Yes'] },
-    { label: 'A fault means NG, by design', cells: ['Depends on setup', 'Depends on the integrator', '—', 'Built in, covered by tests'] },
-    { label: 'Signed, versioned inspection programs', cells: ['Varies', 'Rarely', '—', 'Yes'] },
-    { label: 'Change it without the original integrator', cells: ['Partly', 'Rarely', '—', 'Yes, from SETUP'] },
-    { label: 'Classical and AI checks in one program', cells: ['Limited', 'Custom code', '—', 'Yes'] },
+    { label: 'Multi-camera, one verdict per part', cells: ['Limited', 'Yes', 'Not applicable', 'Yes'] },
+    { label: 'A fault means NG, by design', cells: ['Depends on setup', 'Depends on the integrator', 'Not applicable', 'Built in, covered by tests'] },
+    { label: 'Signed, versioned inspection programs', cells: ['Varies', 'Rarely', 'Not applicable', 'Yes'] },
+    { label: 'Change it without the original integrator', cells: ['Partly', 'Rarely', 'Not applicable', 'Yes, from SETUP'] },
+    { label: 'Classical and AI checks in one program', cells: ['Limited', 'Custom code', 'Not applicable', 'Yes'] },
     { label: 'Inspection feeds SPC, NCR and OEE', cells: ['No', 'Custom work', 'Separate systems', 'Same platform'] },
-    { label: 'One login and one audit trail', cells: ['—', 'Varies', 'No', 'Yes'] },
+    { label: 'One login and one audit trail', cells: ['Not applicable', 'Varies', 'No', 'Yes'] },
     { label: 'Air-gapped updates', cells: ['Varies', 'Manual', 'Varies', 'By USB, from the web interface'] },
 ]
 
@@ -39,7 +39,7 @@ export default function Comparison() {
                     </tbody>
                 </table>
             </div>
-            <p className="compare-note">Typical characteristics of each category. Individual products and projects vary.</p>
+            <p className="compare-note">Typical characteristics of each category. Individual products and projects vary.<span className="swipe-hint"> Scroll the table sideways to see every column.</span></p>
         </>
     )
 }

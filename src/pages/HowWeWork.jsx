@@ -5,7 +5,7 @@ import { roadmapDetail } from '../content/company.js'
 
 const ways = [
     { icon: Rocket, title: 'Start with a pilot', text: 'Steps 1 and 2 on your own sample parts, then one station. You see results before you commit.', href: '/pilot/', link: 'How the pilot works' },
-    { icon: LifeBuoy, title: 'Run a full project', text: 'All seven steps for one or more stations, with a clear proposal and price at step 2.', href: '/contact/', link: 'Talk to us' },
+    { icon: LifeBuoy, title: 'Plan a full project', text: 'After a successful pilot: all seven steps for more stations, with a clear proposal and price.', href: '/contact/', link: 'Talk to us' },
     { icon: Handshake, title: 'Work through your integrator', text: 'Your integrator builds the cell; Gorad supplies the vision software and supports both of you.', href: '/partners/', link: 'For integrators' },
 ]
 
@@ -19,7 +19,8 @@ export default function HowWeWork() {
                 actions={<a href="/contact/" className="btn btn-primary btn-lg">Start with a call</a>}
             >
                 Seven clear steps. At each one you know what we do, what we need from you, and what you get, so
-                there are no surprises.
+                there are no surprises. The Factory Platform is in early access, so today these steps run as part of
+                the <a href="/pilot/">pilot programme</a>, on real stations, before general release.
             </PageHero>
 
             <section className="section">

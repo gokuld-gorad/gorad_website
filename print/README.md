@@ -4,6 +4,7 @@
 |---|---|---|
 | `brochure.html` | Public 2-page brochure | `scripts/make-pdfs.sh` → `public/downloads/` |
 | `datasheet.html` | Public 2-page technical datasheet | `scripts/make-pdfs.sh` → `public/downloads/` |
+| `pilot-checklist.html` | Public 1-page pilot checklist | `scripts/make-pdfs.sh` → `public/downloads/` |
 | `confidential-template.html` | Template for proposals, quotations, pilot plans and reports | `scripts/make-confidential.sh` → `confidential-out/` |
 | `print.css` | Shared styles and fonts | — |
 

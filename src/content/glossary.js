@@ -27,7 +27,13 @@ export const glossary = {
     Handshake: 'The agreed exchange of signals between the station and the PLC: trigger, result, acknowledge.',
     Heartbeat: 'A signal the station keeps toggling while healthy. If it stops, the PLC knows something is wrong.',
     'Line unsafe': 'A signal the station raises when it cannot inspect safely, so the line stops or diverts parts.',
-    'Fail-closed': 'When anything goes wrong, the system takes the safe option: the part is rejected, never passed.',
+    'Fail-closed': 'When a camera, check or program fails, the system takes the safe option: the part is rejected rather than passed.',
+    Watchdog: 'A timer in the PLC program that expects a regular signal, such as the heartbeat, and stops or diverts parts if it does not arrive.',
+    AOI: 'Automated optical inspection: dedicated machines that check solder joints and components on circuit boards.',
+    DPM: 'Direct part marking: a code, such as a Data Matrix, marked straight onto the part by laser, dot peen or etching instead of printed on a label.',
+    'Dark-field': 'Light that comes in low from the side, so a flat surface looks dark and scratches, dents and edges light up.',
+    Backlight: 'Light behind the part, so the camera sees a sharp silhouette. Good for outlines, holes and measuring.',
+    'Telecentric lens': 'A lens that shows a part at the same size wherever it sits in depth, so 2D measurements stay accurate.',
     Edge: 'Computing done on the factory floor, next to the machine, instead of in a remote data centre.',
 
     // Quality
@@ -36,6 +42,8 @@ export const glossary = {
     'Nelson rules': 'Standard patterns that signal a process change, such as nine points in a row on one side of the centre line. Western Electric rules are a similar, older set.',
     'Cp / Cpk': 'Capability indexes: how comfortably the process fits inside its tolerance. Above 1.33 is a common target.',
     'EWMA / CUSUM': 'Control charts that are especially good at spotting small, slow drifts.',
+    'Attribute charts (p, np, c, u)': 'Control charts for counts rather than measurements: the share or number of rejected parts (p, np), or the number of defects (c, u).',
+    'DNOM / Z-MR': 'Short-run control charts. They put several part numbers on one chart by plotting the difference from nominal (DNOM) or a standardised value (Z-MR).',
     NCR: 'Non-conformance report: the record of a product or process that did not meet requirements.',
     CAPA: 'Corrective and preventive action: fixing the cause of a problem and stopping it happening again.',
     '8D': 'An eight-step problem-solving method used across manufacturing, from forming the team to preventing recurrence.',
@@ -74,6 +82,7 @@ export const glossary = {
     ZPL: 'Zebra Programming Language: the command language most industrial label printers understand.',
     GS1: 'The global standards body behind barcodes used in supply chains.',
     'Pack check': 'A camera check at packing that confirms the label and contents match what was expected.',
+    SKU: 'Stock keeping unit: the code for one specific product or pack variant.',
     'Serial number': 'A unique number for one item, so it can be traced on its own.',
     'Skill matrix': 'A table of people and the skills they hold, with levels and expiry dates.',
     'Qualification level': 'How far someone has progressed in a skill: in training, supervised, qualified or trainer.',
@@ -84,10 +93,10 @@ export const glossary = {
 // Groups for the glossary page. Every key above must appear in exactly one group
 // (checked by the glossary page build).
 export const glossaryGroups = [
-    { name: 'Inspection', terms: ['OK', 'NG', 'Fail-closed', 'Station', 'Classical tools', 'Anomaly detection', 'OCR', 'Signed program', 'Golden sample', 'Journal', 'GenICam', 'GigE Vision'] },
-    { name: 'Machines and data', terms: ['PLC', 'Handshake', 'Heartbeat', 'Line unsafe', 'Modbus TCP', 'Siemens S7', 'OPC UA', 'Tag', 'Event', 'Broker', 'Store and forward', 'Edge', 'Air-gapped', 'MES'] },
-    { name: 'Quality', terms: ['SPC', 'Control limits', 'Subgroup', 'Nelson rules', 'Cp / Cpk', 'EWMA / CUSUM', 'NCR', 'CAPA', '8D', 'Containment', 'Disposition', 'Concession', 'Calibration', 'MSA', 'Gauge R&R', '%GRR', 'ndc', 'Quarantine'] },
+    { name: 'Inspection', terms: ['OK', 'NG', 'Fail-closed', 'Station', 'Classical tools', 'Anomaly detection', 'OCR', 'Signed program', 'Golden sample', 'Journal', 'GenICam', 'GigE Vision', 'Backlight', 'Dark-field', 'Telecentric lens', 'DPM', 'AOI'] },
+    { name: 'Machines and data', terms: ['PLC', 'Handshake', 'Heartbeat', 'Watchdog', 'Line unsafe', 'Modbus TCP', 'Siemens S7', 'OPC UA', 'Tag', 'Event', 'Broker', 'Store and forward', 'Edge', 'Air-gapped', 'MES'] },
+    { name: 'Quality', terms: ['SPC', 'Control limits', 'Subgroup', 'Nelson rules', 'Cp / Cpk', 'EWMA / CUSUM', 'Attribute charts (p, np, c, u)', 'DNOM / Z-MR', 'NCR', 'CAPA', '8D', 'Containment', 'Disposition', 'Concession', 'Calibration', 'MSA', 'Gauge R&R', '%GRR', 'ndc', 'Quarantine'] },
     { name: 'Production', terms: ['OEE', 'Availability', 'Performance', 'Ideal cycle time', 'Downtime', 'Andon', 'Work order', 'Preventive maintenance', 'Breakdown', 'MTBF / MTTR', 'Safety-critical asset', 'Stroke / shot', 'Cavities', 'Mount', 'Warning and stop limits', 'Cost per part'] },
-    { name: 'Traceability and dispatch', terms: ['Genealogy', 'Lot', 'Recall', 'Upstream / downstream', 'ZPL', 'GS1', 'Pack check', 'Serial number'] },
+    { name: 'Traceability and dispatch', terms: ['Genealogy', 'Lot', 'Recall', 'Upstream / downstream', 'ZPL', 'GS1', 'Pack check', 'SKU', 'Serial number'] },
     { name: 'People', terms: ['Skill matrix', 'Qualification level', 'Override', 'Station rule'] },
 ]

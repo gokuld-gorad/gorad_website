@@ -34,7 +34,7 @@ const pillars = [
 
 // Each advantage must be backed by something the product actually does.
 const advantages = [
-    { title: 'Bad parts don’t slip through when something breaks', text: 'A fault rejects the part. It never passes it.' },
+    { title: 'Built to reject on a fault', text: 'If a camera, check or program fails, the part is rejected.' },
     { title: 'Every decision has proof', text: 'Image and reason saved for every part, before the machine acts.' },
     { title: 'Change it yourself', text: 'Adjust inspections from a browser. No vendor visit needed.' },
     { title: 'Works without the internet', text: 'Runs inside your plant. Your data stays with you.' },
@@ -57,7 +57,7 @@ export default function Home() {
         <>
             <section className="hero hero-home hero-full">
                 <div className="container hero-center">
-                    <span className="hero-pill"><CircleCheck size={14} aria-hidden="true" /> AI for manufacturing</span>
+                    <span className="hero-pill"><CircleCheck size={14} aria-hidden="true" /> AI for manufacturing · <a href="/pilot/">Early access</a></span>
                     <h1>See every part.<br /><span className="accent">Trust every result.</span></h1>
                     <p className="lead">AI software that inspects every part and keeps every result on record, inside your plant.</p>
                     <div className="btn-row hero-actions">
@@ -95,8 +95,8 @@ export default function Home() {
 
             <section className="section" id="tour">
                 <div className="container">
-                    <SectionHead eyebrow="Real screens" title="The software, as it runs" center>
-                        Live machine data, process control, non-conformances and maintenance, in 30 seconds.
+                    <SectionHead eyebrow="Real screens" title="The software, on demo data" center>
+                        Machine data, process control, non-conformances and maintenance, on demo data, in 30 seconds.
                     </SectionHead>
                     <PlatformTour />
                 </div>
@@ -133,7 +133,7 @@ export default function Home() {
             <section className="section">
                 <div className="container split reasons-split">
                     <SectionHead eyebrow="Why Gorad" title="Five things you can count on">
-                        Each one is something the software does today.
+                        Each one is how the software is built. The platform is in early access: tested in software, now in trials with <a href="/pilot/">pilot plants</a>.
                     </SectionHead>
                     <ol className="reasons">
                         {advantages.map((a) => (
@@ -149,7 +149,7 @@ export default function Home() {
             <section className="section" id="how-we-work">
                 <div className="container">
                     <SectionHead eyebrow="How we work" title="From first call to a running line" center>
-                        Seven clear steps. Not sure yet? Start with a <a href="/pilot/">pilot</a> on your own parts.
+                        Seven clear steps. During early access, they run as part of the <a href="/pilot/">pilot programme</a>.
                     </SectionHead>
                     <Roadmap compact />
                     <div className="section-foot center-foot">
@@ -165,7 +165,7 @@ export default function Home() {
                         <a className="who-founder" href="/about/">
                             <img src={FOUNDER.photo} alt={`Portrait of ${FOUNDER.name}`} width="96" height="96" loading="lazy" />
                             <strong>{FOUNDER.name}</strong>
-                            <span>Founder. Has built and deployed more than 30 production vision systems in aerospace, automotive and heavy engineering.</span>
+                            <span>Founder. Before Gorad, built and deployed more than 30 production vision systems in aerospace, automotive and heavy engineering.</span>
                         </a>
                         <ul className="principle-list">
                             {principles.map((p) => (

@@ -29,7 +29,7 @@ export default function PlatformTour() {
                     {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
                 </button>
             </div>
-            <figcaption className="tour-caption">Real software, demo data · 30 seconds, no sound</figcaption>
+            <figcaption className="tour-caption">Gorad software on demo data, not plant data · 30 seconds, no sound</figcaption>
         </figure>
     )
 }

@@ -21,7 +21,7 @@ function UseCase({ u, alt }) {
                     </dl>
                 </div>
                 <div>
-                <SiteImage group="usecases" name={u.id} variant="card" className="uc-photo" />
+                <SiteImage group="usecases" name={u.id} variant="card" className="uc-photo" alt={`Illustration: ${u.title}`} />
                 <div className="card">
                     <h4 style={{ marginBottom: 12 }}>{u.checksLabel || 'What is checked'}</h4>
                     <CheckList items={u.checks} />

@@ -7,7 +7,7 @@ import { Eye, Gauge, Handshake, Lightbulb, ShieldCheck } from 'lucide-react'
 
 export const principles = [
     { name: 'Innovate', icon: Lightbulb, text: 'AI where it helps, simple rules where they are enough.' },
-    { name: 'Cost efficient', icon: Gauge, text: 'Start with one station or one app. Grow when it pays.' },
+    { name: 'Cost efficient', icon: Gauge, text: 'Start with one station or one app. Add more once the first one earns its place.' },
     { name: 'Committed', icon: Handshake, text: 'With you from the first sample to production.' },
     { name: 'Transparent', icon: Eye, text: 'We tell you what we cannot do, before you spend money.' },
     { name: 'Trust', icon: ShieldCheck, text: 'Your data stays in your plant, and every decision is on record.' },
@@ -16,11 +16,11 @@ export const principles = [
 // How the product is built: the engineering side of the philosophy.
 export const engineeringPrinciples = [
     { title: 'Proof before claims', text: 'We say something works when it has been shown to work on real hardware, not before. Until then we say "early access", and we mean it.' },
-    { title: 'Fail safe, always', text: 'When something goes wrong, the platform rejects the part or says it does not know. It never guesses in your favour.' },
+    { title: 'Fail safe by design', text: 'When something goes wrong, the platform is built to reject the part or say it does not know, rather than guess in your favour.' },
     { title: 'One product for every plant', text: 'No customer-specific code. Differences between plants are configuration, so every customer gets the same tested product.' },
     { title: 'Your plant, your data', text: 'Runs inside your plant and works offline by default. Nothing leaves unless you decide it should.' },
     { title: 'Honest scope', text: 'We tell you where Gorad does not fit before you spend time on a pilot.' },
-    { title: 'Build in order', text: 'Platform core first, then machine data and inspection, then the apps on top, so each layer stands on a proven one.' },
+    { title: 'Build in order', text: 'Platform core first, then machine data and inspection, then the apps on top, so each layer is built on a tested one.' },
 ]
 
 // The seven steps in detail, for the How we work page.
@@ -40,7 +40,7 @@ export const roadmapDetail = [
     {
         title: 'Hardware & installation',
         we: 'Choose cameras, lighting, optics and the industrial PC for your part, and install them with you or your integrator.',
-        you: 'Mounting space, power, network and access to the PLC.',
+        you: 'Mounting space, power, network and access to the PLC (the controller that runs the machine).',
         result: 'A station on your line, ready to learn.',
     },
     {
@@ -51,7 +51,7 @@ export const roadmapDetail = [
     },
     {
         title: 'Deployment',
-        we: 'Release the signed program to the station, check it on golden samples, and connect it to your PLC.',
+        we: 'Release the signed program to the station, check it on golden samples (known good and known bad parts), and connect it to your PLC.',
         you: 'Time on the line, and your PLC programmer for the handshake.',
         result: 'The station inspects live parts.',
     },

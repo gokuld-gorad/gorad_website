@@ -116,7 +116,13 @@ Capture at 1600 × 1000, dark theme, with demo plant names only:
 
 ### Done once already (2026-10-25)
 
-SPC, NCR / CAPA, Calibration & MSA and Maintenance have real screenshots on their app pages and in the Factory Platform "Real screens" gallery, captioned "Real screen · demo data". Connect, Line, Vision and the other apps had no live data in the demo (no gateway or inspection station running), so they have none yet.
+SPC, NCR / CAPA, Calibration & MSA and Maintenance have real screenshots on their app pages and in the Factory Platform "Real screens" gallery, captioned "Real screen · demo data".
+
+### Added 2026-12-01
+
+Connect (live values), Line Performance (OEE per shift), Tool Life (mounted tools), Traceability (forward genealogy) and Skills (skill matrix) now have screenshots too. Their data comes from `scripts/screens/extend_demo_apps.py`, which posts machine events through Connect's own ingest API and lets each app compute its results (OEE, tool counts), and from `scripts/screens/capture-apps.mjs`.
+
+Still without a screenshot: **Label & Dispatch** (pack checks need a running Vision station, and the demo has none, so every box shows "no evidence yet") and **Vision** itself. Do not fake either; shoot them once a station runs a signed program.
 
 To redo or add screens:
 
@@ -124,10 +130,11 @@ To redo or add screens:
 2. Add demo data: `GORAD_DEMO_ADMIN_PASSWORD=… GORAD_DEMO_USER_PASSWORD=… python scripts/screens/extend_demo.py` (run with the platform's Python; the passwords are the ones the seed script prints).
 3. Capture: `GORAD_DEMO_ADMIN_PASSWORD=… PLAYWRIGHT_PATH=<platform>/node_modules/playwright/index.mjs node scripts/screens/capture.mjs <outDir> <spcCharacteristicId> <ncrId>`.
 4. Crop off the top bar, save the chosen shots as `images-src/screens/<app-slug>.png`, and run `python3 scripts/add-images.py`. A screen named after an app slug appears on that app's page automatically.
+5. For the newer screens: `GORAD_GW_KEY=… python scripts/screens/extend_demo_apps.py` (the gateway key is printed by the seed; run once, in one go, on a fresh seed — it anchors all history to the last full day), then run `demo-press.py` in the background so Connect shows fresh, good readings, and `node scripts/screens/capture-apps.mjs <outDir>` (set `CHROME` to a local Chrome if Playwright has no browser). Crop the top 74 px (2×) before saving to `images-src/screens/`.
 
 ### Platform tour video (homepage, recorded 2026-10-26)
 
-`public/video/platform-tour.mp4` is a 32-second screen recording of the real Factory Platform on demo data: Connect live values ticking, an SPC chart with its tooltip, the violations list, an NCR record, the NCR board and maintenance work orders. It plays muted and looping on the homepage ("Real software, demo data"), with `platform-tour-poster.webp` as its still frame.
+`public/video/platform-tour.mp4` is a 30-second screen recording of the real Factory Platform on demo data: Connect live values ticking, an SPC chart with its tooltip, the violations list, an NCR record, the NCR board and maintenance work orders. It plays muted and looping on the homepage ("Real software, demo data"), with `platform-tour-poster.webp` as its still frame.
 
 To re-record (e.g. once a station runs a signed program, so the LIVE screen can show real OK/NG verdicts):
 

@@ -23,6 +23,7 @@ export const FOUNDER = {
 export const DOWNLOADS = {
     brochure: { href: '/downloads/gorad-factory-platform-brochure.pdf', label: 'Brochure', note: '2 pages, PDF' },
     datasheet: { href: '/downloads/gorad-factory-platform-datasheet.pdf', label: 'Technical datasheet', note: '2 pages, PDF' },
+    pilotChecklist: { href: '/downloads/gorad-pilot-checklist.pdf', label: 'Pilot checklist', note: '1 page, PDF' },
 }
 
 export const GOOGLE_SCRIPT_URL =
