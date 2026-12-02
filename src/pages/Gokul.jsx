@@ -5,7 +5,7 @@ import { COMPANY, FOUNDER } from '../site.js'
 // The page behind the QR code on Gokulramesh's business card: save the contact in one
 // tap, or open WhatsApp, email, LinkedIn or the website. It shows a personal mobile
 // number, so it is kept out of the sitemap, llms.txt and search results (noindex).
-// The contact file is public/gokul.vcf; keep the two in step.
+// The contact file is public/gokulramesh-dhanasekar.vcf; keep the two in step.
 const CARD = {
     title: 'Founder & CEO',
     line: 'Vision inspection & PLC data · AI for manufacturing',
@@ -36,7 +36,7 @@ export default function Gokul() {
                     <p className="vcard-line">{CARD.line}</p>
                 </div>
 
-                <a className="vcard-save" href="/gokul.vcf" type="text/vcard">
+                <a className="vcard-save" href="/gokulramesh-dhanasekar.vcf" type="text/vcard">
                     <UserPlus size={20} aria-hidden="true" /> Save contact
                 </a>
 

@@ -142,7 +142,7 @@ export const routes = [
 // "bare" pages render without the site menu and footer.
 export const hiddenRoutes = [
     {
-        path: '/gokul/',
+        path: '/gokulramesh-dhanasekar/',
         page: 'gokul',
         title: 'Gokulramesh Dhanasekar · Founder & CEO · Gorad',
         description: 'Contact card of Gokulramesh Dhanasekar, Founder & CEO of Gorad Pvt Ltd, Bengaluru. Save the contact, or reach him on WhatsApp, email or LinkedIn.',
