@@ -138,6 +138,19 @@ export const routes = [
     },
 ]
 
+// Pages that are served but not listed anywhere: no sitemap, no llms files, noindex.
+// "bare" pages render without the site menu and footer.
+export const hiddenRoutes = [
+    {
+        path: '/gokul/',
+        page: 'gokul',
+        title: 'Gokulramesh Dhanasekar · Founder & CEO · Gorad',
+        description: 'Contact card of Gokulramesh Dhanasekar, Founder & CEO of Gorad Pvt Ltd, Bengaluru. Save the contact, or reach him on WhatsApp, email or LinkedIn.',
+        noindex: true,
+        bare: true,
+    },
+]
+
 export const notFound = {
     path: '/404',
     page: 'notfound',
@@ -148,5 +161,5 @@ export const notFound = {
 
 export function findRoute(pathname) {
     const p = pathname.endsWith('/') ? pathname : pathname + '/'
-    return routes.find((r) => r.path === p) || notFound
+    return routes.find((r) => r.path === p) || hiddenRoutes.find((r) => r.path === p) || notFound
 }

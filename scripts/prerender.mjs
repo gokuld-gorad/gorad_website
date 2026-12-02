@@ -12,7 +12,7 @@ const beacon = process.env.CF_BEACON_TOKEN
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: process.env.CF_BEACON_TOKEN })}'></script>\n  </body>`
     : '</body>'
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</body>', beacon)
-const { render, routes, notFound } = await import(
+const { render, routes, hiddenRoutes, notFound } = await import(
     pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 )
 const { SITE_URL } = await import(pathToFileURL(path.join(root, 'src', 'site.js')).href)
@@ -60,6 +60,9 @@ fs.writeFileSync(
     `# Gorad: full text of www.gorad.in\n\n> Every page of the site as plain text, generated at build time. A short summary is in ${SITE_URL}/llms.txt.\n\n${fullText.join('\n\n---\n\n')}\n`,
 )
 console.log('wrote llms-full.txt')
+// Served but unlisted: not in llms-full.txt or the sitemap (see hiddenRoutes in routes.js).
+for (const route of hiddenRoutes) write(path.join(route.path, 'index.html'), route)
+
 // GitHub Pages serves 404.html for any unknown path.
 write('404.html', notFound)
 

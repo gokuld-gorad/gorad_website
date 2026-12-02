@@ -54,7 +54,9 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
     const p = path.join(dir, e.name)
     return e.isDirectory() ? walk(p) : e.name === 'index.html' ? [path.relative(dist, p)] : []
 })
-for (const f of walk(dist)) if (!listed.has(f)) warnings.push(`dist/${f} is not in the sitemap`)
+// Pages that are noindex on purpose (hiddenRoutes in routes.js, such as /gokul/) stay unlisted.
+const noindex = (f) => /<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(dist, f), 'utf8'))
+for (const f of walk(dist)) if (!listed.has(f) && !noindex(f)) warnings.push(`dist/${f} is not in the sitemap`)
 
 console.log(`Checked ${urls.length} pages + 404.`)
 for (const e of errors) console.log(`ERROR  ${e}`)

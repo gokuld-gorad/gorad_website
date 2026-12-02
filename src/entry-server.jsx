@@ -1,7 +1,7 @@
 import React from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
-import { routes, notFound } from './routes.js'
+import { routes, hiddenRoutes, notFound } from './routes.js'
 import { renderHead } from './seo.js'
 import Home from './pages/Home.jsx'
 import FactoryPlatform from './pages/FactoryPlatform.jsx'
@@ -22,8 +22,9 @@ import Pilot from './pages/Pilot.jsx'
 import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Gokul from './pages/Gokul.jsx'
 
-export { routes, notFound }
+export { routes, hiddenRoutes, notFound }
 
 // Keys match `page` in routes.js and pages.client.js.
 const pages = {
@@ -46,6 +47,7 @@ const pages = {
     contact: Contact,
     privacy: Privacy,
     notfound: NotFound,
+    gokul: Gokul,
 }
 
 export function render(route) {
