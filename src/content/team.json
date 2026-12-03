@@ -12,5 +12,13 @@
         "linkedin": "https://www.linkedin.com/in/gokulramesh-d/",
         "photo": "gokulramesh-dhanasekar.jpg",
         "oldPaths": ["/gokul/", "/gokulramesh-dhanasekar/"]
+    },
+    {
+        "slug": "sanjeevan-sa",
+        "name": "Sanjeevan SA",
+        "givenName": "Sanjeevan",
+        "familyName": "SA",
+        "title": "Business Operations & Strategy",
+        "email": "sanjeevan@gorad.in"
     }
 ]
