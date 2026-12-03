@@ -12,7 +12,7 @@ const beacon = process.env.CF_BEACON_TOKEN
     ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: process.env.CF_BEACON_TOKEN })}'></script>\n  </body>`
     : '</body>'
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace('</body>', beacon)
-const { render, routes, hiddenRoutes, notFound } = await import(
+const { render, routes, notFound, team, teamRoutes, teamRedirects, vcard, vcardPath } = await import(
     pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 )
 const { SITE_URL } = await import(pathToFileURL(path.join(root, 'src', 'site.js')).href)
@@ -60,8 +60,28 @@ fs.writeFileSync(
     `# Gorad: full text of www.gorad.in\n\n> Every page of the site as plain text, generated at build time. A short summary is in ${SITE_URL}/llms.txt.\n\n${fullText.join('\n\n---\n\n')}\n`,
 )
 console.log('wrote llms-full.txt')
-// Served but unlisted: not in llms-full.txt or the sitemap (see hiddenRoutes in routes.js).
-for (const route of hiddenRoutes) write(path.join(route.path, 'index.html'), route)
+// Contact cards (src/team.js): served but unlisted, so not in llms-full.txt or the sitemap.
+// Each gets its page, its contact file, and a redirect from each of its earlier addresses.
+for (const route of teamRoutes) write(path.join(route.path, 'index.html'), route)
+for (const m of team) {
+    const photo = m.photo ? fs.readFileSync(path.join(root, 'src/content/team', m.photo)).toString('base64') : ''
+    fs.writeFileSync(path.join(dist, vcardPath(m.slug)), vcard(m, photo))
+    console.log('wrote', vcardPath(m.slug))
+}
+// GitHub Pages cannot send a real redirect, so the old address gets a page that moves on at once.
+for (const { from, to } of teamRedirects) {
+    const out = path.join(dist, from, 'index.html')
+    fs.mkdirSync(path.dirname(out), { recursive: true })
+    fs.writeFileSync(out, `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved · Gorad</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="${SITE_URL}${to}">
+<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace('${to}' + location.search)</script>
+</head><body style="background:#050506;color:#f4f5f7;font-family:sans-serif">
+<p>This page has moved to <a href="${to}" style="color:#00e5ff">${SITE_URL.replace(/^https:\/\//, '')}${to}</a>.</p>
+</body></html>
+`)
+    console.log('redirect', from, '->', to)
+}
 
 // GitHub Pages serves 404.html for any unknown path.
 write('404.html', notFound)

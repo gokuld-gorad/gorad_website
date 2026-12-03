@@ -20,5 +20,5 @@ export const pageLoaders = {
     contact: () => import('./pages/Contact.jsx'),
     privacy: () => import('./pages/Privacy.jsx'),
     notfound: () => import('./pages/NotFound.jsx'),
-    gokul: () => import('./pages/Gokul.jsx'),
+    contactcard: () => import('./pages/ContactCard.jsx'),
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { findRoute } from './routes.js'
+import { findRoute } from './findRoute.js'
 import { pageLoaders } from './pages.client.js'
 import './index.css'
 

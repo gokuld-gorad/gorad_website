@@ -36,6 +36,18 @@ scripts/prerender.mjs    # writes dist/<path>/index.html, 404.html and sitemap.x
 
 To add a page: add it to `src/routes.js`, create the component in `src/pages/`, register it in `src/App.jsx`, and link to it from `public/llms.txt`.
 
+## Team contact cards
+
+The QR code on each business card opens `https://www.gorad.in/c/<slug>/`: a one-screen contact page with a "Save contact" button for `/c/<slug>.vcf`. The build makes both from `src/content/team.json`. These pages are not in the sitemap or the llms files, and are marked noindex.
+
+To add a person:
+
+1. Get their consent: the page and the repository show their mobile number publicly. Leave out `phone` if they only want email.
+2. Add an entry to `src/content/team.json`: `slug`, `name`, `givenName`, `familyName`, `title`, a short `line` about their own work, `phone`, `whatsapp`, `email`, and optionally `linkedin` and `photo`. The photo is a small square JPEG of about 240 px, saved in `src/content/team/`.
+3. Build, check `/c/<slug>/` in the preview, and deploy.
+
+Never change a slug or the `/c/` format after cards are printed. If an address must change, put the old path in `oldPaths` so it redirects. The card studio reads the same JSON and must encode exactly `https://www.gorad.in/c/<slug>/` (with `www` and the trailing slash).
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy-pages.yml`, which builds and publishes `dist/` to GitHub Pages at www.gorad.in. Work on a branch and merge to `main` to go live.
